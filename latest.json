@@ -1,0 +1,23 @@
+{
+ "version": "1.0.141",
+ "files": {
+  "26.3": {
+   "file": "cagy-client-1.0.141-mc26.3.jar",
+   "size": 11889150,
+   "sha256": "975707e3d25e011fd3253abbe12d0f971529523fd58c54cbff05c7be7ca3aa12",
+   "sig": "KrSkhdwF5PyjB0wYElkw+u8ft1T1n9HIwPTwIjH8yDtv5bbtIjSSzYNRlbChTYTr+KFTSMide3BAQee36ewIBQ=="
+  },
+  "26.2": {
+   "file": "cagy-client-1.0.141-mc26.2.jar",
+   "size": 11887439,
+   "sha256": "ad008096f657ed4067d69bdb3cbdaaea57674fb022e9ad5479a011b017458640",
+   "sig": "7890Davj9Ggqcd91sEYf0edQQ/7gZi4EpI1jKWas/G3nZx2f0qjsyiSGCnOTXD4nYerNtHihZYcXC7rnD2thCQ=="
+  },
+  "1.21.11": {
+   "file": "cagy-client-1.0.141-mc1.21.11.jar",
+   "size": 11838861,
+   "sha256": "1a9148ffdab2c624c2c725fc22ed3484c86a561aaa24448890019231e52f3fb1",
+   "sig": "r7ip1nk7kidB73nS5tovAlaD2THx0uIQ8olRV1MSgfbXE0ar0NuaATum8GJBn6n1Y5KK/thPbIqiIJ1OlItPAA=="
+  }
+ }
+}
