@@ -1,23 +1,23 @@
 {
- "version": "1.0.147",
+ "version": "1.0.148",
  "files": {
   "26.3": {
-   "file": "cagy-client-1.0.147-mc26.3.jar",
-   "size": 12028979,
-   "sha256": "3e57341131001b100426dda8d6f77ca984ade8f1f6cdb0681cad9635af320f5a",
-   "sig": "YKuACkQqt/JA2azUiKaiDSBNAWViW0+7hFdw//V7HhBz/iJX5zV4Og7vmV/+0h3fRucNN/OAJslqdo4qWdIRAw=="
+   "file": "cagy-client-1.0.148-mc26.3.jar",
+   "size": 12029267,
+   "sha256": "96f541be8ac207dce0e3403ce24d692b01f5e9634a438457678ee02b3c16172b",
+   "sig": "fvBrHr1qGQIGqDrBG25dhRdB6DwCDMGobgCFfZ6DE0lQHSkUvfUjJcYgUg64iToROEzBgg9pGEfD0Y/ngxWtDA=="
   },
   "26.2": {
-   "file": "cagy-client-1.0.147-mc26.2.jar",
-   "size": 12027255,
-   "sha256": "070d867e639d1faa6cf75fc444fd0ee961f49cb8492fd68536b4a04d568e29c4",
-   "sig": "n8GRRSljBXKzLuUxpWvawQDDsd2rmXb4rL5++Eyk/B48CIsdtxSZ+h3yyFFsvuqGBclxoZSKUHuu+edAv/8cBA=="
+   "file": "cagy-client-1.0.148-mc26.2.jar",
+   "size": 12027527,
+   "sha256": "26cf0007971203f5ef3770b56935faa2b8ac0f5703015194a7008af685a76ad7",
+   "sig": "DG1O5twsZN3P48Dhsv3nhYmMHdOIxBLDUpAhOJrDqfDvSuLiM5wa94D3NQt7KJw8xEBeAuhMlGUYZXhp0z9FDg=="
   },
   "1.21.11": {
-   "file": "cagy-client-1.0.147-mc1.21.11.jar",
-   "size": 11978752,
-   "sha256": "2cbdad5df958661ab793629e8e95a29bc6e004f410c100ff8dafc685fdf4dccd",
-   "sig": "eE+3V1gz7O8ewoGKr8PxPzDP5Bb1YaZK0Az0pngKZr0YjeI8Q3Dh5uQIOd9s387uryp7II2PMq/re0/p33WrDg=="
+   "file": "cagy-client-1.0.148-mc1.21.11.jar",
+   "size": 11979006,
+   "sha256": "aad3936177c7df91256f41353e14eb42ec4637e85a206c0f401b0bd4d9df751b",
+   "sig": "n1YHTG2n0OaR2JAk1ioHt6u6p5glGabURCkeUMy4Jb3paE13HbtEtB0QqtcqUQOPti311SsGx/vlSdgYoV9YCg=="
   }
  }
 }
