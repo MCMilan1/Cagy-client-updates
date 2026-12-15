@@ -1,32 +1,32 @@
 {
- "version": "1.0.166",
+ "version": "1.0.167",
  "files": {
   "26.4": {
-   "file": "cagy-client-1.0.166-mc26.4.jar",
-   "size": 12283148,
-   "sha256": "4020c9f0dbbdd41cd103724c0678d1682f3c293b2731ebe9ad6ed5c65588d1ac",
-   "sig": "+heCxdEMfO+1YJ7jy73NxZii7RxVvVPL9Tg27x3eecUfzTqvlsxr1o0mC9Lg6ROypQNCRo17YF0/BZ/xqGQQBg==",
+   "file": "cagy-client-1.0.167-mc26.4.jar",
+   "size": 12283767,
+   "sha256": "53e832e709072bb9599416f462e3437f1e9d2a2ed753c139b3211cc707dc7404",
+   "sig": "KFICKQHcIqFpKArTFBvSxUsofSOjlDIU78ED8iS74h2YBjHxP7CWLndD4cRydxpjEHHLBGm8kiqJHba/S6TvDw==",
    "download": "Cagy-Client.26.4.jar"
   },
   "26.3": {
-   "file": "cagy-client-1.0.166-mc26.3.jar",
-   "size": 12299079,
-   "sha256": "f4aa343a2b979ede48545ae570d4d84edfc0dfd25f7b3673d368188ed7b55063",
-   "sig": "bnHnibDhU+j0c7lDLwD3XEd6F+O4O7EAjShLed0Jjrcv2ZM3wkgcdmD7kehQS0fw6lzD2+zdQMRHqzUWX/PLDQ==",
+   "file": "cagy-client-1.0.167-mc26.3.jar",
+   "size": 12299696,
+   "sha256": "00115529cee0c0aa9098135690165f67ba86d2c9a9b7d1b38cdbcc2b6f751a52",
+   "sig": "4V4boF9CyuJS25HSU3sqHmHJ85LnG8xVLFicNWVv7GOfFlcohnzgjiG1UyZO/+GCb76DN2sRaoRHshIA7W94AA==",
    "download": "Cagy-Client.26.3.jar"
   },
   "26.2": {
-   "file": "cagy-client-1.0.166-mc26.2.jar",
-   "size": 12297546,
-   "sha256": "5e62ff522ec3a66899ea3a6c1605067522a9f876a7818025e0a461843114ac40",
-   "sig": "6PfbfpQo12Mdsu79r2bQG/DYkCIB/DT97Hsk5TBTMwfxstFCbPki6mhQA/nVLNq0zcjhm+n79TbutZiAWGbsDA==",
+   "file": "cagy-client-1.0.167-mc26.2.jar",
+   "size": 12298163,
+   "sha256": "b1a06828bad851367987d558aac50c1225f396b692272c2e390e322d1035b157",
+   "sig": "NpQ1xWOsOfPyanAfJkILh4VXF6BmUfFgYppftDH/YQd1JdhuEsxfGYuMIyG5AFZtxgB3DL/PQpJULrMmoVZCAw==",
    "download": "Cagy-Client.26.2.jar"
   },
   "1.21.11": {
-   "file": "cagy-client-1.0.166-mc1.21.11.jar",
-   "size": 12250071,
-   "sha256": "02d7b259b8774c9fd90971e59ec1b38d50750c012d07264937b8925e302bfd62",
-   "sig": "oqa6N5jU9WrO4ElxmFYXA9Hl/sVYhpUR3feDWy2Hnidwd56Mw0aemExqmeUVkIG7grDgGWdcRifMpaYnBAw1AQ==",
+   "file": "cagy-client-1.0.167-mc1.21.11.jar",
+   "size": 12250696,
+   "sha256": "cfa42d640efeca61e6fed03b9e5f3b115f0ab9f484d4368a6f8ef935c61b2683",
+   "sig": "D3mY5fyW8d81esdjlBddSjF2cSE9GyGynNGkB5irh3oaWxGoJIHEp0uycliC79yWla35NzLf8hg3rTotlbATDQ==",
    "download": "Cagy-Client.1.21.11.jar"
   }
  }
