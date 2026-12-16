@@ -1,0 +1,55 @@
+name: GitHub release for download counting
+
+# Every new version in latest.json becomes a GitHub release "v<version>" with the four
+# Cagy-Client.<mc>.jar files attached. The website links its download buttons to
+# releases/latest/download/<file>, so GitHub counts every download per file.
+# The in-game updater keeps using the raw files in the repo and is not affected.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - latest.json
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create release for the version in latest.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(jq -r '.version' latest.json)
+          if ! [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then echo "invalid version: $version"; exit 1; fi
+          tag="v$version"
+          mapfile -t files < <(jq -r '.files[].download' latest.json)
+          for f in "${files[@]}"; do
+            [[ "$f" =~ ^[A-Za-z0-9._+-]+\.jar$ ]] || { echo "invalid file name: $f"; exit 1; }
+            [ -f "$f" ] || { echo "missing file: $f"; exit 1; }
+          done
+          if gh release view "$tag" >/dev/null 2>&1; then
+            # Replace only files that changed (re-uploading resets that file's download count)
+            for f in "${files[@]}"; do
+              have=$(gh release view "$tag" --json assets --jq ".assets[] | select(.name == \"$f\") | .size")
+              if [ "$have" != "$(stat -c %s "$f")" ]; then
+                echo "uploading $f (release has: ${have:-none})"
+                gh release upload "$tag" "$f" --clobber
+              fi
+            done
+          else
+            gh release create "$tag" "${files[@]}" --target "$GITHUB_SHA" --latest \
+              --title "Cagy Client $version" \
+              --notes "Cagy Client $version for Minecraft $(jq -r '.files | keys | join(", ")' latest.json). Changes: see the changelog on the website."
+          fi
