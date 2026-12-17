@@ -39,17 +39,26 @@ jobs:
             [[ "$f" =~ ^[A-Za-z0-9._+-]+\.jar$ ]] || { echo "invalid file name: $f"; exit 1; }
             [ -f "$f" ] || { echo "missing file: $f"; exit 1; }
           done
-          if gh release view "$tag" >/dev/null 2>&1; then
-            # Replace only files that changed (re-uploading resets that file's download count)
-            for f in "${files[@]}"; do
-              have=$(gh release view "$tag" --json assets --jq ".assets[] | select(.name == \"$f\") | .size")
-              if [ "$have" != "$(stat -c %s "$f")" ]; then
-                echo "uploading $f (release has: ${have:-none})"
-                gh release upload "$tag" "$f" --clobber
+          # One pass: create the release, or complete an existing one (also a draft left behind by a
+          # run that failed half way). Safe to repeat, so GitHub API hiccups (HTTP 5xx) are retried.
+          sync() {
+            if gh release view "$tag" >/dev/null 2>&1; then
+              # replace only files that changed (re-uploading resets that file's download count)
+              for f in "${files[@]}"; do
+                have=$(gh release view "$tag" --json assets --jq ".assets[] | select(.name == \"$f\") | .size") || return 1
+                if [ "$have" != "$(stat -c %s "$f")" ]; then
+                  echo "uploading $f (release has: ${have:-none})"
+                  gh release upload "$tag" "$f" --clobber || return 1
+                fi
+              done
+              if [ "$(gh release view "$tag" --json isDraft --jq .isDraft)" = "true" ]; then
+                gh release edit "$tag" --draft=false --latest || return 1
               fi
-            done
-          else
-            gh release create "$tag" "${files[@]}" --target "$GITHUB_SHA" --latest \
-              --title "Cagy Client $version" \
-              --notes "Cagy Client $version for Minecraft $(jq -r '.files | keys | join(", ")' latest.json). Changes: see the changelog on the website."
-          fi
+            else
+              gh release create "$tag" "${files[@]}" --target "$GITHUB_SHA" --latest \
+                --title "Cagy Client $version" \
+                --notes "Cagy Client $version for Minecraft $(jq -r '.files | keys | join(", ")' latest.json). Changes: see the changelog on the website." || return 1
+            fi
+          }
+          for i in 1 2 3 4; do sync && exit 0; echo "attempt $i failed, retrying"; sleep $((i * 20)); done
+          sync
